@@ -1,0 +1,10 @@
+name = "Exploding Kitchen Timers";
+picture = "";
+logo = "";
+logoSmall = "";
+logoOver = "";
+tooltip = "Exploding Kitchen Timers";
+overview = "Kitchen timers explode when their countdown expires.";
+action = "";
+author = "Tut";
+version = "1.0.0";
