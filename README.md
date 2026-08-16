@@ -32,17 +32,18 @@ behavior is wrapped in `#ifdef SERVER` so creation, deletion, and detonation are
 server-authoritative.
 
 ```text
-source/ExplodingKitchenTimers_Scripts/
+source/ExplodingKitchenTimers/
 ├── config.cpp
 ├── $PBOPREFIX$
-└── 4_World/
-    └── KitchenTimerExplosive.c
+└── Scripts/
+    └── 4_World/
+        └── KitchenTimerExplosive.c
 ```
 
 The source directory is packed with the PBO prefix:
 
 ```text
-ExplodingKitchenTimers\Scripts
+ExplodingKitchenTimers
 ```
 
 This resolves the configured module path:

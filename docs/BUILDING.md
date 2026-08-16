@@ -34,9 +34,9 @@ Open **Addon Builder** from DayZ Tools and use the following values:
 
 | Setting | Value |
 | --- | --- |
-| Addon source directory | `P:\exploding_kitchen_timers\source\ExplodingKitchenTimers_Scripts` |
-| Destination directory or filename | `G:\SteamLibrary\steamapps\common\DayZServer\@ExplodingKitchenTimers\addons\ExplodingKitchenTimers.pbo` |
-| Addon prefix | `ExplodingKitchenTimers\Scripts` |
+| Addon source directory | `P:\exploding_kitchen_timers\source\ExplodingKitchenTimers` |
+| Destination directory or filename | `G:\SteamLibrary\steamapps\common\DayZServer\@ExplodingKitchenTimers\addons` |
+| Addon prefix | `ExplodingKitchenTimers` |
 | Addon version | `1` |
 | Clear temp folder | Enabled |
 | Sign output PBO file | Disabled for local development |
@@ -52,6 +52,9 @@ include `*.cpp`:
 ```
 
 Select **Pack** and require Addon Builder to finish with `Build Successful`.
+The destination must be the `addons` directory, not a path ending in
+`ExplodingKitchenTimers.pbo`; Addon Builder derives the PBO filename from the
+source directory name.
 
 ## Package metadata
 

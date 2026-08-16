@@ -3,8 +3,8 @@
 set -euo pipefail
 
 ekt_repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ekt_source_root="$ekt_repo_root/source/ExplodingKitchenTimers_Scripts"
-ekt_script="$ekt_source_root/4_World/KitchenTimerExplosive.c"
+ekt_source_root="$ekt_repo_root/source/ExplodingKitchenTimers"
+ekt_script="$ekt_source_root/Scripts/4_World/KitchenTimerExplosive.c"
 ekt_config="$ekt_source_root/config.cpp"
 ekt_prefix_file="$ekt_source_root/\$PBOPREFIX\$"
 
@@ -30,7 +30,7 @@ ekt_require_file "$ekt_prefix_file"
 ekt_require_file "$ekt_script"
 
 ekt_prefix="$(tr -d '\r\n' < "$ekt_prefix_file")"
-if [[ "$ekt_prefix" != 'ExplodingKitchenTimers\Scripts' ]]; then
+if [[ "$ekt_prefix" != 'ExplodingKitchenTimers' ]]; then
     printf 'Unexpected PBO prefix: %s\n' "$ekt_prefix" >&2
     exit 1
 fi
