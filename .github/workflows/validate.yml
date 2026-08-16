@@ -1,0 +1,16 @@
+name: Validate source
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  source-validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate DayZ source layout
+        run: ./tools/validate-source.sh
