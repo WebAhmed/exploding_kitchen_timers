@@ -17,6 +17,51 @@ expires, the server detonates an M67 grenade at the timer's position.
 
 Tut
 
-## Status
+## Behavior
 
-Initial project setup.
+- The player selects a duration using the vanilla KitchenTimer interaction.
+- DayZ manages the countdown without a custom timing implementation.
+- The server intercepts the transition into the ringing state.
+- The expired timer is removed at its world position.
+- An M67 grenade is created and immediately activated at that position.
+
+## Implementation
+
+The gameplay code is isolated in the `4_World` script module. Explosive
+behavior is wrapped in `#ifdef SERVER` so creation, deletion, and detonation are
+server-authoritative.
+
+```text
+source/ExplodingKitchenTimers_Scripts/
+├── config.cpp
+├── $PBOPREFIX$
+└── 4_World/
+    └── KitchenTimerExplosive.c
+```
+
+The source directory is packed with the PBO prefix:
+
+```text
+ExplodingKitchenTimers\Scripts
+```
+
+This resolves the configured module path:
+
+```text
+ExplodingKitchenTimers/Scripts/4_World
+```
+
+## Development
+
+Validate the repository before building:
+
+```bash
+./tools/validate-source.sh
+```
+
+Build instructions are available in [`docs/BUILDING.md`](docs/BUILDING.md).
+The runtime test plan is available in [`docs/TESTING.md`](docs/TESTING.md).
+
+## License
+
+This project is released under the MIT License.
