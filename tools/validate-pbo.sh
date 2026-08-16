@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+    printf 'Usage: %s /path/to/ExplodingKitchenTimers.pbo\n' "$0" >&2
+    exit 2
+fi
+
+ekt_pbo="$1"
+
+if [[ ! -f "$ekt_pbo" ]]; then
+    printf 'PBO not found: %s\n' "$ekt_pbo" >&2
+    exit 1
+fi
+
+ekt_require_marker()
+{
+    if ! grep -aFqi "$2" "$1"; then
+        printf 'Missing required PBO marker: %s\n' "$2" >&2
+        exit 1
+    fi
+}
+
+ekt_reject_marker()
+{
+    if grep -aFqi "$2" "$1"; then
+        printf 'Rejected PBO marker detected: %s\n' "$2" >&2
+        exit 1
+    fi
+}
+
+ekt_require_marker "$ekt_pbo" 'config.bin'
+ekt_require_marker "$ekt_pbo" 'KitchenTimerExplosive.c'
+ekt_require_marker "$ekt_pbo" 'ExplodingKitchenTimers\Scripts'
+ekt_require_marker "$ekt_pbo" 'EXPLODING_KITCHEN_TIMERS_V1'
+ekt_require_marker "$ekt_pbo" 'OnRingingStartServer'
+ekt_require_marker "$ekt_pbo" 'ActivateImmediate'
+
+ekt_reject_marker "$ekt_pbo" 'config.cpp'
+ekt_reject_marker "$ekt_pbo" 'SecondsTo01(5)'
+ekt_reject_marker "$ekt_pbo" 'SetAlarmTimeServer'
+
+printf 'PBO validation passed: %s\n' "$ekt_pbo"
