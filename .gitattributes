@@ -1,0 +1,14 @@
+* text=auto
+
+*.c text eol=lf
+*.cpp text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.bat text eol=crlf
+
+*.pbo binary
+*.paa binary
+*.edds binary
+*.bisign binary
+*.bikey binary

@@ -1,0 +1,21 @@
+# Generated DayZ packages
+build/
+dist/
+@ExplodingKitchenTimers/
+
+# Packed and signed binaries
+*.pbo
+*.bisign
+*.biprivatekey
+*.bikey
+
+# DayZ logs and crash files
+*.log
+*.RPT
+*.ADM
+*.mdmp
+
+# Editor and operating-system files
+.vscode/
+.DS_Store
+Thumbs.db
