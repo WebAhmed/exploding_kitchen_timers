@@ -25,13 +25,29 @@ void ExplodingKitchenTimers_CreateExplosion(vector position)
 
 modded class KitchenTimer
 {
+    override void SetAlarmTimeServer(float time01)
+    {
+        if (time01 <= 0)
+        {
+            SetAnimationPhaseNow("ClockAlarm", 0);
+            m_AlarmInSecs = 0;
+            return;
+        }
+
+        m_AlarmInSecs = 5;
+        SetAnimationPhaseNow("ClockAlarm", SecondsTo01(m_AlarmInSecs));
+        TurnOn();
+    }
+
     override protected void OnRingingStartServer()
     {
         super.OnRingingStartServer();
+
         vector explosionPosition = GetPosition();
 
-        GetGame().AdminLog("[ExplodingKitchenTimers] KitchenTimer expired; detonating.");
+        GetGame().AdminLog("[ExplodingKitchenTimers] Five-second fuse expired; detonating.");
         Delete();
+
         GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Call(ExplodingKitchenTimers_CreateExplosion, explosionPosition);
     }
 }

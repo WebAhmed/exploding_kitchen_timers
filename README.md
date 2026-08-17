@@ -24,6 +24,18 @@ Tut
 - The server intercepts the transition into the ringing state.
 - The expired timer is removed at its world position.
 - An M67 grenade is created and immediately activated at that position.
+## Branch variants
+
+### `fixed_five_second_fuse`
+
+This branch applies a fixed five-second fuse whenever the player selects any
+positive timer duration.
+
+- Any positive duration selection becomes five seconds.
+- Turning the timer off still cancels the countdown.
+- The timer explodes when the five-second countdown expires.
+- Held, stored, placed, and thrown timers are supported.
+- The explosion occurs at the timer's current position.
 
 ## Implementation
 

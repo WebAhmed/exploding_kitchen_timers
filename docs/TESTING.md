@@ -18,6 +18,20 @@ Run each test with a newly spawned KitchenTimer:
 | Timer remains in inventory | Explosion occurs at the timer's current position |
 | Timer placed or thrown | Explosion occurs at the timer's world position |
 
+## Fixed five-second fuse
+
+The `fixed_five_second_fuse` branch uses the following acceptance tests:
+
+| Test | Expected result |
+| --- | --- |
+| Short duration selected | One explosion occurs after approximately five seconds |
+| 30-second duration selected | One explosion occurs after approximately five seconds |
+| 60-second duration selected | One explosion occurs after approximately five seconds |
+| Timer remains in inventory | Explosion occurs at the player's position |
+| Timer held in hand | Explosion occurs at the player's position |
+| Timer placed on the ground | Explosion occurs at the timer's position |
+| Timer thrown | Explosion occurs at the timer's landing position |
+
 ## Log verification
 
 The server log should contain:

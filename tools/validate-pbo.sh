@@ -22,6 +22,9 @@ ekt_require_marker()
     fi
 }
 
+ekt_require_marker "$ekt_pbo" 'GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Call(ExplodingKitchenTimers_DetonateGrenade, grenade);'
+ekt_require_marker "$ekt_pbo" 'GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Call(ExplodingKitchenTimers_CreateExplosion, explosionPosition);'
+
 ekt_reject_marker()
 {
     if grep -aFqi "$2" "$1"; then
@@ -34,12 +37,18 @@ ekt_require_marker "$ekt_pbo" 'config.bin'
 ekt_require_marker "$ekt_pbo" 'Scripts\4_World\KitchenTimerExplosive.c'
 ekt_require_marker "$ekt_pbo" 'ExplodingKitchenTimers'
 ekt_require_marker "$ekt_pbo" 'EXPLODING_KITCHEN_TIMERS_V1'
+
+ekt_require_marker "$ekt_pbo" 'SetAlarmTimeServer'
+ekt_require_marker "$ekt_pbo" 'm_AlarmInSecs = 5;'
+ekt_require_marker "$ekt_pbo" 'SecondsTo01(m_AlarmInSecs)'
+ekt_require_marker "$ekt_pbo" 'Five-second fuse expired; detonating.'
+
 ekt_require_marker "$ekt_pbo" 'OnRingingStartServer'
 ekt_require_marker "$ekt_pbo" 'ActivateImmediate'
+ekt_require_marker "$ekt_pbo" 'Delete();'
 
 ekt_reject_marker "$ekt_pbo" 'config.cpp'
 ekt_reject_marker "$ekt_pbo" 'SecondsTo01(5)'
-ekt_reject_marker "$ekt_pbo" 'SetAlarmTimeServer'
 ekt_reject_marker "$ekt_pbo" 'ExplodingKitchenTimers\Scripts'
 
-printf 'PBO validation passed: %s\n' "$ekt_pbo"
+printf 'PBO validation passed: fixed five-second fuse: %s\n' "$ekt_pbo"

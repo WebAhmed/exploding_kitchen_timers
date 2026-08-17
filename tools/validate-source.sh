@@ -30,6 +30,7 @@ ekt_require_file "$ekt_prefix_file"
 ekt_require_file "$ekt_script"
 
 ekt_prefix="$(tr -d '\r\n' < "$ekt_prefix_file")"
+
 if [[ "$ekt_prefix" != 'ExplodingKitchenTimers' ]]; then
     printf 'Unexpected PBO prefix: %s\n' "$ekt_prefix" >&2
     exit 1
@@ -37,17 +38,18 @@ fi
 
 ekt_require_text "$ekt_config" 'ExplodingKitchenTimers/Scripts/4_World'
 ekt_require_text "$ekt_config" 'author = "Tut";'
+
+ekt_require_text "$ekt_script" 'override void SetAlarmTimeServer(float time01)'
+ekt_require_text "$ekt_script" 'm_AlarmInSecs = 5;'
+ekt_require_text "$ekt_script" 'SetAnimationPhaseNow("ClockAlarm", SecondsTo01(m_AlarmInSecs));'
+ekt_require_text "$ekt_script" 'TurnOn();'
+
 ekt_require_text "$ekt_script" 'override protected void OnRingingStartServer()'
 ekt_require_text "$ekt_script" 'GetGame().CreateObject("M67Grenade"'
 ekt_require_text "$ekt_script" 'grenade.ActivateImmediate();'
+ekt_require_text "$ekt_script" 'Five-second fuse expired; detonating.'
 ekt_require_text "$ekt_script" 'Delete();'
+ekt_require_text "$ekt_script" 'GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Call(ExplodingKitchenTimers_DetonateGrenade, grenade);'
+ekt_require_text "$ekt_script" 'GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Call(ExplodingKitchenTimers_CreateExplosion, explosionPosition);'
 
-if grep -RniE 'SecondsTo01\(5\)|SetAlarmTimeServer' \
-    "$ekt_repo_root/README.md" \
-    "$ekt_repo_root/mod.cpp" \
-    "$ekt_repo_root/source"; then
-    printf 'Obsolete timer override detected.\n' >&2
-    exit 1
-fi
-
-printf 'Source validation passed.\n'
+printf 'Source validation passed: fixed five-second fuse.\n'
