@@ -41,6 +41,14 @@ ekt_require_text "$ekt_script" 'override protected void OnRingingStartServer()'
 ekt_require_text "$ekt_script" 'GetGame().CreateObject("M67Grenade"'
 ekt_require_text "$ekt_script" 'grenade.ActivateImmediate();'
 ekt_require_text "$ekt_script" 'Delete();'
+ekt_require_text "$ekt_script" 'EXPLODING_KITCHEN_TIMERS_TIMER_PERMISSIONS_V1'
+ekt_require_text "$ekt_script" 'allowed_steam_ids'
+ekt_require_text "$ekt_script" '$profile:ExplodingKitchenTimers/permissions.json'
+ekt_require_text "$ekt_script" 'identity.GetPlainId()'
+ekt_require_text "$ekt_script" 'modded class ActionSetKitchenTimer'
+ekt_require_text "$ekt_script" 'timer.ExplodingKitchenTimers_ApplyPermission(action_data.m_Player);'
+ekt_require_text "$ekt_script" 'if (!m_ExplodingKitchenTimersArmed)'
+ekt_require_text "$ekt_script" 'm_ExplodingKitchenTimersArmed = false;'
 
 if grep -RniE 'SecondsTo01\(5\)|SetAlarmTimeServer' \
     "$ekt_repo_root/README.md" \
@@ -50,4 +58,4 @@ if grep -RniE 'SecondsTo01\(5\)|SetAlarmTimeServer' \
     exit 1
 fi
 
-printf 'Source validation passed.\n'
+printf 'Source validation passed: SteamID64 timer permissions.\n'

@@ -83,3 +83,35 @@ Run:
 ```
 
 Do not launch the server unless PBO validation passes.
+
+## Permissions configuration
+
+Start the server with the validated PBO and set a KitchenTimer once. The mod
+creates this file beneath the directory selected by the server's `-profiles`
+launch argument:
+
+```text
+ExplodingKitchenTimers\permissions.json
+```
+
+For a server launched with `-profiles=profiles` from the DayZ Server directory,
+the complete path is:
+
+```text
+G:\SteamLibrary\steamapps\common\DayZServer\profiles\ExplodingKitchenTimers\permissions.json
+```
+
+Stop the server, replace the empty array with one or more permitted SteamID64
+values, save the file, and restart the server:
+
+```json
+{
+    "allowed_steam_ids": [
+        "76561198000000001"
+    ]
+}
+```
+
+Use quoted 17-digit SteamID64 strings. One entry permits one account; additional
+entries permit additional accounts. The configuration is loaded once per
+server process, so configuration changes require a restart.

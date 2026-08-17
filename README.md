@@ -25,6 +25,39 @@ Tut
 - The expired timer is removed at its world position.
 - An M67 grenade is created and immediately activated at that position.
 
+## Timer permissions branch
+
+The `timer_permissions` branch adds a server-managed SteamID64 allowlist while
+preserving the selected countdown and the baseline detonation behavior.
+
+- The server checks the identity of the player who sets the timer.
+- A timer set by an allowed player is armed as an explosive.
+- A timer set by any other player remains a normal KitchenTimer and only rings.
+- Authorization remains attached to the armed timer if it is held, stored,
+  placed, thrown, or transferred before expiration.
+- Resetting or turning off a timer clears its explosive authorization.
+- Re-setting a timer evaluates the current player against the allowlist again.
+
+On first use, the server creates an empty, deny-by-default configuration at:
+
+```text
+$profile:ExplodingKitchenTimers/permissions.json
+```
+
+Add one or more SteamID64 values, then restart the server:
+
+```json
+{
+    "allowed_steam_ids": [
+        "76561198000000001",
+        "76561198000000002"
+    ]
+}
+```
+
+An empty, missing, or invalid allowlist never authorizes an explosive timer.
+No CF or Community Online Tools dependency is introduced.
+
 ## Implementation
 
 The gameplay code is isolated in the `4_World` script module. Explosive

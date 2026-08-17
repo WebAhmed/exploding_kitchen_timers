@@ -34,12 +34,18 @@ ekt_require_marker "$ekt_pbo" 'config.bin'
 ekt_require_marker "$ekt_pbo" 'Scripts\4_World\KitchenTimerExplosive.c'
 ekt_require_marker "$ekt_pbo" 'ExplodingKitchenTimers'
 ekt_require_marker "$ekt_pbo" 'EXPLODING_KITCHEN_TIMERS_V1'
+ekt_require_marker "$ekt_pbo" 'EXPLODING_KITCHEN_TIMERS_TIMER_PERMISSIONS_V1'
 ekt_require_marker "$ekt_pbo" 'OnRingingStartServer'
 ekt_require_marker "$ekt_pbo" 'ActivateImmediate'
+ekt_require_marker "$ekt_pbo" 'allowed_steam_ids'
+ekt_require_marker "$ekt_pbo" '$profile:ExplodingKitchenTimers/permissions.json'
+ekt_require_marker "$ekt_pbo" 'GetPlainId'
+ekt_require_marker "$ekt_pbo" 'ActionSetKitchenTimer'
+ekt_require_marker "$ekt_pbo" 'ExplodingKitchenTimers_ApplyPermission'
 
 ekt_reject_marker "$ekt_pbo" 'config.cpp'
 ekt_reject_marker "$ekt_pbo" 'SecondsTo01(5)'
 ekt_reject_marker "$ekt_pbo" 'SetAlarmTimeServer'
 ekt_reject_marker "$ekt_pbo" 'ExplodingKitchenTimers\Scripts'
 
-printf 'PBO validation passed: %s\n' "$ekt_pbo"
+printf 'PBO validation passed: SteamID64 timer permissions: %s\n' "$ekt_pbo"
