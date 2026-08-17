@@ -42,6 +42,7 @@ ekt_require_text "$ekt_script" 'GetGame().CreateObject("M67Grenade"'
 ekt_require_text "$ekt_script" 'grenade.ActivateImmediate();'
 ekt_require_text "$ekt_script" 'Delete();'
 ekt_require_text "$ekt_script" 'EXPLODING_KITCHEN_TIMERS_TIMER_PERMISSIONS_V1'
+ekt_require_text "$ekt_script" 'EXPLODING_KITCHEN_TIMERS_TIMER_PERMISSIONS_FIVE_SECOND_FUSE_V2'
 ekt_require_text "$ekt_script" 'allowed_steam_ids'
 ekt_require_text "$ekt_script" '$profile:ExplodingKitchenTimers/permissions.json'
 ekt_require_text "$ekt_script" 'identity.GetPlainId()'
@@ -49,8 +50,13 @@ ekt_require_text "$ekt_script" 'modded class ActionSetKitchenTimer'
 ekt_require_text "$ekt_script" 'timer.ExplodingKitchenTimers_ApplyPermission(action_data.m_Player);'
 ekt_require_text "$ekt_script" 'if (!m_ExplodingKitchenTimersArmed)'
 ekt_require_text "$ekt_script" 'm_ExplodingKitchenTimersArmed = false;'
+ekt_require_text "$ekt_script" 'void ExplodingKitchenTimers_DetonateIfArmed()'
+ekt_require_text "$ekt_script" 'CallLater(ExplodingKitchenTimers_DetonateIfArmed, EXPLODING_KITCHEN_TIMERS_AUTHORIZED_FUSE_MILLISECONDS, false);'
+ekt_require_text "$ekt_script" 'Remove(ExplodingKitchenTimers_DetonateIfArmed);'
+ekt_require_text "$ekt_script" 'EXPLODING_KITCHEN_TIMERS_AUTHORIZED_FUSE_MILLISECONDS = 5000;'
+ekt_require_text "$ekt_script" 'Authorized five-second fuse expired; detonating.'
 
-if grep -RniE 'SecondsTo01\(5\)|SetAlarmTimeServer' \
+if grep -RniE 'SecondsTo01\(5\)|SetAlarmTimeServer|m_ExplodingKitchenTimersFuseGeneration|FIVE_SECOND_FUSE_V1' \
     "$ekt_repo_root/README.md" \
     "$ekt_repo_root/mod.cpp" \
     "$ekt_repo_root/source"; then
@@ -58,4 +64,4 @@ if grep -RniE 'SecondsTo01\(5\)|SetAlarmTimeServer' \
     exit 1
 fi
 
-printf 'Source validation passed: SteamID64 timer permissions.\n'
+printf 'Source validation passed: authorized five-second fuse v2.\n'

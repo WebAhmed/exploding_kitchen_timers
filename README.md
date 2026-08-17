@@ -58,6 +58,22 @@ Add one or more SteamID64 values, then restart the server:
 An empty, missing, or invalid allowlist never authorizes an explosive timer.
 No CF or Community Online Tools dependency is introduced.
 
+## Authorized five-second fuse branch
+
+The `timer_permissions_five_second_fuse_v2` branch combines the SteamID64
+allowlist with a fixed five-second explosive fuse.
+
+- An allowed player activates the vanilla KitchenTimer interaction normally.
+- The server starts a five-second explosive fuse after authorization succeeds.
+- The selected timer duration does not control the explosive delay.
+- An unlisted player receives the unchanged vanilla countdown and ringing
+  behavior; no explosive fuse is scheduled.
+- Turning off or resetting an authorized timer cancels its earlier fuse.
+- Re-setting the timer performs a fresh permission check and starts a new fuse
+  only when the current player is allowed.
+- The fuse remains attached to the timer if it is held, stored, placed, thrown,
+  or transferred before detonation.
+
 ## Implementation
 
 The gameplay code is isolated in the `4_World` script module. Explosive

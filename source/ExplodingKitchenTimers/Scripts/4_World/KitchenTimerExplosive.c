@@ -1,7 +1,10 @@
 #define EXPLODING_KITCHEN_TIMERS_V1
 #define EXPLODING_KITCHEN_TIMERS_TIMER_PERMISSIONS_V1
+#define EXPLODING_KITCHEN_TIMERS_TIMER_PERMISSIONS_FIVE_SECOND_FUSE_V2
 
 #ifdef SERVER
+const int EXPLODING_KITCHEN_TIMERS_AUTHORIZED_FUSE_MILLISECONDS = 5000;
+
 class ExplodingKitchenTimers_PermissionsConfig
 {
     ref array<string> allowed_steam_ids = new array<string>;
@@ -119,11 +122,32 @@ modded class KitchenTimer
 
     void ExplodingKitchenTimers_ApplyPermission(PlayerBase player)
     {
+        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Remove(ExplodingKitchenTimers_DetonateIfArmed);
         m_ExplodingKitchenTimersArmed = IsAlarmOn() && ExplodingKitchenTimers_Permissions.IsAuthorized(player);
+
+        if (!m_ExplodingKitchenTimersArmed)
+            return;
+
+        GetGame().AdminLog("[ExplodingKitchenTimers] Authorized KitchenTimer armed with a five-second fuse.");
+        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(ExplodingKitchenTimers_DetonateIfArmed, EXPLODING_KITCHEN_TIMERS_AUTHORIZED_FUSE_MILLISECONDS, false);
+    }
+
+    void ExplodingKitchenTimers_DetonateIfArmed()
+    {
+        if (!m_ExplodingKitchenTimersArmed)
+            return;
+
+        m_ExplodingKitchenTimersArmed = false;
+        vector explosionPosition = GetPosition();
+
+        GetGame().AdminLog("[ExplodingKitchenTimers] Authorized five-second fuse expired; detonating.");
+        Delete();
+        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Call(ExplodingKitchenTimers_CreateExplosion, explosionPosition);
     }
 
     override void TurnOff()
     {
+        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Remove(ExplodingKitchenTimers_DetonateIfArmed);
         super.TurnOff();
         m_ExplodingKitchenTimersArmed = false;
     }
@@ -135,15 +159,7 @@ modded class KitchenTimer
         if (!m_ExplodingKitchenTimersArmed)
         {
             GetGame().AdminLog("[ExplodingKitchenTimers] KitchenTimer expired without explosive authorization; ringing normally.");
-            return;
         }
-
-        m_ExplodingKitchenTimersArmed = false;
-        vector explosionPosition = GetPosition();
-
-        GetGame().AdminLog("[ExplodingKitchenTimers] Authorized KitchenTimer expired; detonating.");
-        Delete();
-        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).Call(ExplodingKitchenTimers_CreateExplosion, explosionPosition);
     }
 }
 
